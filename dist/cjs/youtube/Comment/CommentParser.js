@@ -11,7 +11,9 @@ class CommentParser {
         target.id = properties.commentId;
         target.content = properties.content.content;
         target.publishDate = properties.publishedTime;
-        target.likeCount = +toolbar.likeCountLiked; // probably broken
+        const likes = (toolbar.likeCountNotliked || "").trim();
+        const mult = /\d\s*(k|mil)$/i.test(likes) ? 1e3 : /\d\s*(m|mi|mio\.)$/i.test(likes) ? 1e6 : 1;
+        target.likeCount = mult > 1 ? Math.round(parseFloat(likes.replace(",", ".")) * mult) : +likes.replace(/\D/g, "");
         target.isAuthorChannelOwner = !!author.isCreator;
         target.isPinned = false; // TODO fix this
         target.replyCount = +toolbar.replyCount;

@@ -89,6 +89,8 @@ class BaseVideoParser {
                 });
             });
         }
+        if (!target.channel && target.channels?.length)
+            target.channel = target.channels[0];
         // Like Count and Dislike Count
         const topLevelButtons = videoInfo.videoActions.menuRenderer.topLevelButtons;
         target.likeCount = topLevelButtons

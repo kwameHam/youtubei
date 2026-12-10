@@ -63,6 +63,8 @@ class ChannelShorts extends Continuable_1.Continuable {
                 if (data?.overlayMetadata?.secondaryText?.content)
                     short.viewCountText.simpleText = data.overlayMetadata.secondaryText.content; // = { simpleText:
                 // data.overlaMetadata.secondaryText.content }
+                else if (data?.overlayMetadata?.secondRow?.metadataParts?.[0]?.text?.content)
+                    short.viewCountText.simpleText = data.overlayMetadata.secondRow.metadataParts[0].text.content; // since 2026-12-09
                 if (!short.videoId) {
                     // console.log('ChannelShorts.parseShorts: parsing short failed:',item,'\n with short:',short)
                     continue;
