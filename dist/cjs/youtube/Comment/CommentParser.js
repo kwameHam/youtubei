@@ -12,7 +12,7 @@ class CommentParser {
         target.content = properties.content.content;
         target.publishDate = properties.publishedTime;
         const likes = (toolbar.likeCountNotliked || "").trim();
-        const mult = /\d\s*(k|mil)$/i.test(likes) ? 1e3 : /\d\s*(m|mi|mio\.)$/i.test(likes) ? 1e6 : 1;
+        const mult = /\d\s*(k|mil|b|t\.|tis\.|tys\.|тыс\.|χιλ\.|천)$/i.test(likes) ? 1e3 : /\d\s*(万|만)$/.test(likes) ? 1e4 : /\d\s*(m|mi|mio\.|mil\.|milj\.|mill\.|mln\.?|mn|млн|εκ\.)$/i.test(likes) ? 1e6 : 1;
         target.likeCount = mult > 1 ? Math.round(parseFloat(likes.replace(",", ".")) * mult) : +likes.replace(/\D/g, "");
         target.isAuthorChannelOwner = !!author.isCreator;
         target.isPinned = false; // TODO fix this
